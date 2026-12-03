@@ -46,13 +46,50 @@
       }
     </script>
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VVSSKPKL7P"></script>
+    <!-- Google Analytics 4 : chargé uniquement après consentement (RGPD / CNIL) -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-VVSSKPKL7P');
+      (function () {
+        var GA_ID = "G-VVSSKPKL7P";
+        var loaded = false;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+
+        window.loadAnalytics = function () {
+          if (loaded) return;
+          loaded = true;
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+          document.head.appendChild(s);
+          gtag("js", new Date());
+          gtag("config", GA_ID, { anonymize_ip: true });
+        };
+
+        try {
+          if (localStorage.getItem("cookie-consent") === "granted") window.loadAnalytics();
+        } catch (e) {}
+
+        // Suivi des clics clés (CV, contact, réseaux) — envoyé seulement si GA est chargé.
+        document.addEventListener("click", function (e) {
+          if (!loaded) return;
+          var a = e.target.closest && e.target.closest("a[href]");
+          if (!a) return;
+          var href = a.getAttribute("href");
+          var where = (a.closest("section[id]") || {}).id || "page";
+          var send = function (name, params) {
+            params = params || {};
+            params.location = where;
+            gtag("event", name, params);
+          };
+          if (/CV_.*\.pdf$/i.test(href)) send("cv_download");
+          else if (/recommandation.*\.pdf$/i.test(href)) send("recommendation_open", { file: href.split("/").pop() });
+          else if (href.indexOf("mailto:") === 0) send("contact_click", { method: "email" });
+          else if (href.indexOf("tel:") === 0) send("contact_click", { method: "phone" });
+          else if (href.indexOf("linkedin.com") !== -1) send("social_click", { network: "linkedin" });
+          else if (/github\.com\/[^/]+\/./.test(href)) send("project_repo_click", { repo: href.replace(/^.*github\.com\//, "") });
+          else if (href.indexOf("github.com") !== -1) send("social_click", { network: "github" });
+        });
+      })();
     </script>
   </head>
   <body>

@@ -869,6 +869,63 @@ function Contact() {
   );
 }
 
+const CONSENT_KEY = "cookie-consent";
+
+function ConsentBanner() {
+  // Rendu uniquement côté client (après hydratation) pour ne pas casser le HTML pré-généré.
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    let stored = null;
+    try {
+      stored = localStorage.getItem(CONSENT_KEY);
+    } catch {}
+    if (!stored) setVisible(true);
+    const reopen = () => setVisible(true);
+    window.addEventListener("open-cookie-settings", reopen);
+    return () => window.removeEventListener("open-cookie-settings", reopen);
+  }, []);
+
+  const choose = (value) => {
+    try {
+      localStorage.setItem(CONSENT_KEY, value);
+    } catch {}
+    if (value === "granted") {
+      window.loadAnalytics?.();
+    } else {
+      // Retrait du consentement : on supprime les cookies GA existants.
+      document.cookie.split(";").forEach((c) => {
+        const name = c.split("=")[0].trim();
+        if (name.startsWith("_ga")) {
+          const host = window.location.hostname.replace(/^www\./, "");
+          document.cookie = `${name}=; Max-Age=0; path=/; domain=.${host}`;
+          document.cookie = `${name}=; Max-Age=0; path=/`;
+        }
+      });
+    }
+    setVisible(false);
+  };
+
+  if (!visible) return null;
+
+  return (
+    <div className="consent" role="dialog" aria-live="polite" aria-label="Préférences de cookies">
+      <p>
+        J'utilise Google Analytics pour mesurer l'audience de ce site de façon anonyme. Acceptez-vous ces cookies de
+        mesure ?
+      </p>
+      <div className="consent-actions">
+        <button type="button" className="button secondary small" onClick={() => choose("denied")}>
+          Refuser
+        </button>
+        <button type="button" className="button primary small" onClick={() => choose("granted")}>
+          Accepter
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <>
@@ -891,11 +948,19 @@ export default function App() {
       <footer className="footer">
         <div className="container footer-inner">
           <span suppressHydrationWarning>© {new Date().getFullYear()} {profile.name}</span>
+          <button
+            type="button"
+            className="footer-link"
+            onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
+          >
+            Gérer les cookies
+          </button>
           <a href="#accueil">
             Retour en haut <Icon name="arrow" size={14} />
           </a>
         </div>
       </footer>
+      <ConsentBanner />
     </>
   );
 }
