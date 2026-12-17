@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 /* ------------------------------------------------------------------ */
-/* Contenu — à mettre à jour ici                                        */
+/* Contenu - à mettre à jour ici                                        */
 /* ------------------------------------------------------------------ */
 
 const profile = {
@@ -32,7 +32,7 @@ const metrics = [
   { value: "÷10", label: "Temps de recherche avec le RAG déployé en entreprise (20 min → 2 min)" },
   { value: "1M+", label: "Produits couverts par l'automatisation Smart Pricing" },
   { value: "2 ans", label: "D'alternance AI Engineer - Data Scientist chez Alstom Transport" },
-  { value: "Bac+5", label: "Master IA & Data — titre RNCP niveau 7" },
+  { value: "Bac+5", label: "Master IA & Data - titre RNCP niveau 7" },
 ];
 
 const expertise = [
@@ -60,10 +60,10 @@ const expertise = [
 
 const experiences = [
   {
-    role: "AI Engineer – Data Scientist (Alternance)",
+    role: "AI Engineer - Data Scientist (Alternance)",
     company: "Alstom Transport",
     location: "Saint-Ouen",
-    period: "Sept. 2024 — Sept. 2026",
+    period: "Sept. 2024 - Sept. 2026",
     summary:
       "Conception et mise en production de solutions IA et data pour les équipes métiers, dans un environnement industriel exigeant.",
     points: [
@@ -102,7 +102,7 @@ const experiences = [
     role: "Data Scientist (Stage)",
     company: "Université Gustave Eiffel",
     location: "Champs-sur-Marne",
-    period: "Juin 2023 — Sept. 2023",
+    period: "Juin 2023 - Sept. 2023",
     summary: "Application du Machine Learning à la prédiction des déformations de structures en béton.",
     points: [
       {
@@ -211,7 +211,7 @@ const projects = [
 
 const openSource = [
   {
-    name: "FinRL × LLM — agent de trading supervisé",
+    name: "FinRL × LLM - agent de trading supervisé",
     text: "Agent d'apprentissage par renforcement (PPO) contrôlé par un LLM de raisonnement pour un trading plus sûr et explicable.",
     tags: ["Reinforcement Learning", "PPO", "LLM"],
     repo: "https://github.com/ondoxavier/finrl_llm_gated_trading_agent_AI_Finance_PROJECT",
@@ -257,18 +257,18 @@ const education = [
   {
     degree: "Master Intelligence Artificielle & Data (Bac+5)",
     detail: "Chef de projet en développement de solutions IA · Alternance · RNCP38584, niveau 7",
-    school: "aivancity — Paris-Villejuif",
-    period: "2024 — 2026",
+    school: "aivancity - Paris-Villejuif",
+    period: "2024 - 2026",
   },
   {
     degree: "Licence Programme Grande École IA & Data",
-    school: "aivancity — Paris-Cachan",
-    period: "2022 — 2024",
+    school: "aivancity - Paris-Cachan",
+    period: "2022 - 2024",
   },
   {
     degree: "Licence professionnelle Génie informatique (développement web & applications)",
-    school: "Institut de la Poste des TIC — Libreville, Gabon",
-    period: "2019 — 2021",
+    school: "Institut de la Poste des TIC - Libreville, Gabon",
+    period: "2019 - 2021",
   },
 ];
 
@@ -745,7 +745,7 @@ function Experience() {
                 <ul className="job-points">
                   {job.points.map((p) => (
                     <li key={p.lead}>
-                      <strong>{p.lead}</strong> — {p.text}
+                      <strong>{p.lead}</strong> - {p.text}
                     </li>
                   ))}
                 </ul>

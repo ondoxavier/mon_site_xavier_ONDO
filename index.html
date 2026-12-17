@@ -69,7 +69,7 @@
           if (localStorage.getItem("cookie-consent") === "granted") window.loadAnalytics();
         } catch (e) {}
 
-        // Suivi des clics clés (CV, contact, réseaux) — envoyé seulement si GA est chargé.
+        // Suivi des clics clés (CV, contact, réseaux) - envoyé seulement si GA est chargé.
         document.addEventListener("click", function (e) {
           if (!loaded) return;
           var a = e.target.closest && e.target.closest("a[href]");
@@ -95,7 +95,7 @@
   <body>
     <div id="root">
       <noscript>
-        <p>Xavier ONDO ESSONO — AI Engineer (LLM, RAG, Machine Learning). Activez JavaScript pour afficher le portfolio, ou téléchargez le <a href="/data/CV_ONDO_ESSONO_Xavier_AI_Engineer.pdf">CV en PDF</a>.</p>
+        <p>Xavier ONDO ESSONO - AI Engineer (LLM, RAG, Machine Learning). Activez JavaScript pour afficher le portfolio, ou téléchargez le <a href="/data/CV_ONDO_ESSONO_Xavier_AI_Engineer.pdf">CV en PDF</a>.</p>
       </noscript>
     </div>
     <script type="module" src="/src/main.jsx"></script>
