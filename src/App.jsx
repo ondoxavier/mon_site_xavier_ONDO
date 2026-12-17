@@ -31,7 +31,7 @@ const nav = [
 const metrics = [
   { value: "÷10", label: "Temps de recherche avec le RAG déployé en entreprise (20 min → 2 min)" },
   { value: "1M+", label: "Produits couverts par l'automatisation Smart Pricing" },
-  { value: "2 ans", label: "D'alternance AI Engineer – Data Scientist chez Alstom Transport" },
+  { value: "2 ans", label: "D'alternance AI Engineer - Data Scientist chez Alstom Transport" },
   { value: "Bac+5", label: "Master IA & Data — titre RNCP niveau 7" },
 ];
 
@@ -273,8 +273,8 @@ const education = [
 ];
 
 const certifications = [
-  { name: "Dataiku — Core Designer, ML Practitioner, Advanced Designer, Developer, MLOps Practitioner, GenAI Practitioner", status: "Obtenues" },
-  { name: "AI Product Engineering: From Concept to Market — UC Berkeley", status: "2025" },
+  { name: "Dataiku - Core Designer, ML Practitioner, Advanced Designer, Developer, MLOps Practitioner, GenAI Practitioner", status: "Obtenues" },
+  { name: "AI Product Engineering: From Concept to Market - UC Berkeley", status: "2025" },
   { name: "Microsoft Certified: Azure AI App and Agent Developer Associate (AI-103)", status: "En préparation" },
   { name: "Microsoft Certified: MLOps Engineer Associate (AI-300)", status: "En préparation" },
   { name: "Databricks Certified Machine Learning Associate", status: "En préparation" },
@@ -303,7 +303,7 @@ const references = [
 
 const ogooue = {
   name: "Ogooué AI",
-  baseline: "Cabinet IA & Data — Libreville · Paris",
+  baseline: "Cabinet IA & Data - Libreville · Paris",
   text: "Co-fondateur d'Ogooué AI, qui accompagne des organisations africaines dans des projets IA utiles et gouvernés : RAG, automatisation, analytics et formation.",
   email: "contact@ogooueia.com",
 };
@@ -635,7 +635,7 @@ function Hero() {
           <p className="hero-focus">{profile.focus}</p>
           <p className="hero-intro">
             AI Engineer diplômé d'un Master Bac+5 en IA & Data, avec deux ans d'alternance chez Alstom. Je conçois et
-            déploie en production des solutions d'IA générative — RAG, Graph RAG, agents IA, Text-to-SQL, Document AI —
+            déploie en production des solutions d'IA générative - RAG, Graph RAG, agents IA, Text-to-SQL, Document AI -
             ainsi que des modèles de Machine Learning adoptés par les équipes métiers.
           </p>
           <div className="hero-actions">
