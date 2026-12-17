@@ -7,7 +7,7 @@ import React, { useEffect, useState } from "react";
 const profile = {
   name: "Xavier ONDO ESSONO",
   role: "AI Engineer",
-  focus: "LLM · RAG · Machine Learning · Deep Learning",
+  focus: "LLM · RAG · Agents IA · Machine Learning",
   location: "Noisy-le-Grand (93)",
   email: "ondoessonoxavier@gmail.com",
   phone: "+33 7 45 01 11 70",
@@ -15,6 +15,7 @@ const profile = {
   linkedin: "https://www.linkedin.com/in/xavier-ondo",
   github: "https://github.com/ondoxavier",
   cv: "/data/CV_ONDO_ESSONO_Xavier_AI_Engineer.pdf",
+  cvDataScientist: "/data/CV_ONDO_ESSONO_Xavier_Data_Scientist.pdf",
   photo: "/assets/profile-2026.webp",
 };
 
@@ -28,22 +29,22 @@ const nav = [
 ];
 
 const metrics = [
-  { value: "÷20", label: "Temps de recherche avec le RAG déployé en entreprise (20 min → 1 min)" },
+  { value: "÷10", label: "Temps de recherche avec le RAG déployé en entreprise (20 min → 2 min)" },
   { value: "1M+", label: "Produits couverts par l'automatisation Smart Pricing" },
-  { value: "2 ans", label: "D'alternance Data Scientist chez Alstom Transport" },
+  { value: "2 ans", label: "D'alternance AI Engineer – Data Scientist chez Alstom Transport" },
   { value: "Bac+5", label: "Master IA & Data — titre RNCP niveau 7" },
 ];
 
 const expertise = [
   {
     icon: "spark",
-    title: "IA générative & RAG",
-    text: "Systèmes RAG multimodaux, Graph RAG, Text-to-SQL, prompt engineering et orchestration de LLM intégrés aux outils métiers.",
+    title: "IA générative & agents",
+    text: "Systèmes RAG multimodaux, Graph RAG, agents IA (LangGraph), Text-to-SQL, Speech-to-Speech et orchestration de LLM intégrés aux outils métiers.",
   },
   {
     icon: "brain",
     title: "Machine & Deep Learning",
-    text: "Modélisation supervisée, XGBoost, Random Forest, vision par ordinateur (UNet) et validation rigoureuse sans fuite de données.",
+    text: "Modélisation supervisée, classification, séries temporelles, vision par ordinateur (UNet) et validation rigoureuse sans fuite de données.",
   },
   {
     icon: "flow",
@@ -53,13 +54,13 @@ const expertise = [
   {
     icon: "rocket",
     title: "Déploiement & MLOps",
-    text: "Mise en production dans Dataiku DSS, API FastAPI, Docker, MLflow et Azure, avec évaluation et documentation technique.",
+    text: "Mise en production dans Dataiku DSS, API FastAPI, Docker, Kubernetes, CI/CD GitHub Actions, MLflow et Azure, avec évaluation des modèles.",
   },
 ];
 
 const experiences = [
   {
-    role: "Data Scientist (Alternance)",
+    role: "AI Engineer – Data Scientist (Alternance)",
     company: "Alstom Transport",
     location: "Saint-Ouen",
     period: "Sept. 2024 — Sept. 2026",
@@ -68,29 +69,37 @@ const experiences = [
     points: [
       {
         lead: "RAG multimodal & Text-to-SQL",
-        text: "déployé dans Dataiku DSS (LLM, LangChain/LlamaIndex, base vectorielle, recherche sémantique) pour interroger PostgreSQL et SharePoint. Adopté par 8 utilisateurs, il ramène une tâche de 20 minutes à 1 minute.",
+        text: "déployé dans Dataiku DSS (LLM, LangChain/LlamaIndex, base vectorielle, recherche sémantique) pour interroger PostgreSQL et SharePoint. Adopté par 8 utilisateurs, il ramène à 2 minutes une tâche qui prenait 20 minutes sur Excel.",
       },
       {
         lead: "Analyse intelligente de données métiers",
-        text: "en Python avec LLM : prompt engineering, orchestration des appels modèles et intégration aux workflows Dataiku pour appuyer les décisions.",
-      },
-      {
-        lead: "Smart Pricing",
-        text: "préparation des données, intégration de modèles ML et automatisation des recommandations tarifaires sur plus d'1 million de produits.",
-      },
-      {
-        lead: "Pipelines Data Engineering / ETL",
-        text: "collecte automatisée via API, traitement et enrichissement MarkLogic, workflows reproductibles réduisant les erreurs manuelles.",
+        text: "(ventes, achats, contrats, factures) en Python avec LLM : prompt engineering, orchestration des appels modèles et intégration aux workflows Dataiku pour appuyer les décisions.",
       },
       {
         lead: "Document AI",
-        text: "parsing PDF (pdfplumber, OCR), Hugging Face et expérimentation de fine-tuning pour exploiter des documents non structurés.",
+        text: "parsing PDF (pdfplumber, OCR), modèles Hugging Face et expérimentation de fine-tuning pour transformer des documents non structurés en données exploitables.",
+      },
+      {
+        lead: "E-catalogue",
+        text: "outil Python transformant les catalogues PDF de pièces de rechange en e-catalogues cliquables reliés à StationOne, la plateforme e-commerce d'Alstom, livré sous forme d'application Streamlit bilingue.",
+      },
+      {
+        lead: "Classification de pièces",
+        text: "regroupement des références de pièces de train par familles (Doors, Brake…) à partir des descriptions, des prix et des codes UNSPSC, dans Dataiku DSS.",
+      },
+      {
+        lead: "Smart Pricing & prévision",
+        text: "automatisation des recommandations tarifaires sur plus d'1 million de produits et prévision des besoins en pièces détachées par séries temporelles (ARIMA, Prophet).",
+      },
+      {
+        lead: "Pipelines ETL",
+        text: "collecte via API, traitement et enrichissement de données MarkLogic, workflows reproductibles réduisant les traitements manuels et les erreurs.",
       },
     ],
-    tags: ["Dataiku DSS", "LLM", "LangChain", "LlamaIndex", "PostgreSQL", "MarkLogic", "Python"],
+    tags: ["Dataiku DSS", "LLM", "LangChain", "LlamaIndex", "PostgreSQL", "MarkLogic", "Streamlit", "Python"],
   },
   {
-    role: "Data Scientist Junior (Stage)",
+    role: "Data Scientist (Stage)",
     company: "Université Gustave Eiffel",
     location: "Champs-sur-Marne",
     period: "Juin 2023 — Sept. 2023",
@@ -101,7 +110,7 @@ const experiences = [
         text: "issues de sources SQL et CSV : nettoyage, transformation et feature engineering en Python et SQL.",
       },
       {
-        lead: "+8 % de précision",
+        lead: "−8 % d'erreur (RMSE)",
         text: "sur les modèles (régression, XGBoost) grâce à l'optimisation des hyperparamètres et à la sélection de variables.",
       },
       {
@@ -120,9 +129,19 @@ const projects = [
     image: "/assets/projects/rag-multimodal.webp",
     summary:
       "Assistant qui interroge en langage naturel des bases PostgreSQL et des documents SharePoint, déployé dans Dataiku DSS.",
-    result: "8 utilisateurs · 20 min → 1 min",
+    result: "8 utilisateurs · 20 min → 2 min",
     repo: "https://github.com/ondoxavier/hybrid-rag-controlled-text-to-sql",
     tech: ["LLM", "LangChain", "LlamaIndex", "Vector DB", "Text-to-SQL"],
+  },
+  {
+    name: "Moov Assist",
+    context: "Projet personnel · 2026",
+    cover: { label: "LangGraph · Speech-to-Speech", tone: "orange", art: "voice" },
+    summary:
+      "Assistant IA agentique, vocal et multilingue pour les services de Moov Africa Gabon : RAG hiérarchique avec contrôle des hallucinations, Speech-to-Speech temps réel sur web, application et téléphone, reconnaissance phonétique du fang et du punu.",
+    result: "Validé auprès de 10 testeurs, dont des collaborateurs de Moov Money",
+    demo: "https://moov-ass-ai.vercel.app/",
+    tech: ["LangGraph", "RAG", "Gemini Live", "Whisper", "LiveKit SIP", "FastAPI", "Next.js"],
   },
   {
     name: "AgriPredict AI",
@@ -170,6 +189,24 @@ const projects = [
     result: "Données documentaires prêtes pour les équipes métiers",
     tech: ["pdfplumber", "OCR", "Hugging Face", "Fine-tuning"],
   },
+  {
+    name: "E-catalogue",
+    context: "Projet industriel · Production",
+    cover: { label: "PDF → e-catalogue cliquable", tone: "blue", art: "catalog" },
+    summary:
+      "Transformation des catalogues PDF de pièces de rechange en e-catalogues cliquables : chaque référence renvoie vers StationOne, la plateforme e-commerce d'Alstom.",
+    result: "Application Streamlit bilingue utilisée par l'équipe métier pour les clients ferroviaires",
+    tech: ["Python", "pdfplumber", "PyPDF2", "Excel COM", "Streamlit"],
+  },
+  {
+    name: "Prévision des pièces détachées",
+    context: "Projet industriel · Production",
+    cover: { label: "ARIMA · Prophet", tone: "teal", art: "forecast" },
+    summary:
+      "Prévision des besoins en pièces détachées ferroviaires à partir de l'historique des consommations et des achats, pour dimensionner les commandes.",
+    result: "Approvisionnement du site anticipé et maîtrisé",
+    tech: ["Python", "Séries temporelles", "ARIMA", "Prophet", "Dataiku"],
+  },
 ];
 
 const openSource = [
@@ -195,20 +232,24 @@ const openSource = [
 
 const skills = [
   {
-    title: "IA générative",
-    items: ["LLM", "RAG", "Graph RAG", "Agents IA (Microsoft Foundry)", "Prompt engineering", "Fine-tuning", "Hugging Face", "LangChain", "LlamaIndex", "Bases vectorielles", "Recherche sémantique", "Text-to-SQL"],
+    title: "IA générative & agents",
+    items: ["LLM", "RAG", "Graph RAG", "Agents IA (LangGraph, Microsoft Foundry)", "Prompt engineering", "Fine-tuning", "Hugging Face", "LangChain", "LlamaIndex", "Bases vectorielles", "Recherche sémantique", "Text-to-SQL", "Speech-to-Speech (Whisper, Gemini Live)"],
   },
   {
     title: "Machine & Deep Learning",
-    items: ["Scikit-learn", "XGBoost", "PyTorch", "TensorFlow", "UNet", "NLP", "Computer Vision"],
+    items: ["Scikit-learn", "XGBoost", "PyTorch", "TensorFlow", "UNet", "NLP", "Computer Vision", "OCR", "Séries temporelles"],
   },
   {
-    title: "Développement IA",
-    items: ["Python", "SQL", "FastAPI", "API REST", "Streamlit", "React", "Next.js", "PostgreSQL", "Neo4j", "Docker"],
+    title: "Développement",
+    items: ["Python", "TypeScript", "SQL", "PySpark", "FastAPI", "API REST", "WebSocket", "Streamlit", "React", "Next.js"],
   },
   {
-    title: "Plateformes & MLOps",
-    items: ["Dataiku DSS", "Azure", "MLflow", "Git", "GitLab", "GitHub", "Évaluation de modèles", "Data quality", "Agile"],
+    title: "Données",
+    items: ["PostgreSQL", "Neo4j", "Databricks", "Snowflake", "Dataiku DSS", "ETL/ELT"],
+  },
+  {
+    title: "MLOps / LLMOps & cloud",
+    items: ["Azure", "MLflow", "Docker", "Kubernetes", "CI/CD (GitHub Actions)", "Git", "GitLab", "Vercel", "Déploiement et évaluation de modèles"],
   },
 ];
 
@@ -225,7 +266,7 @@ const education = [
     period: "2022 — 2024",
   },
   {
-    degree: "Licence professionnelle Développement Web",
+    degree: "Licence professionnelle Génie informatique (développement web & applications)",
     school: "Institut de la Poste des TIC — Libreville, Gabon",
     period: "2019 — 2021",
   },
@@ -234,8 +275,9 @@ const education = [
 const certifications = [
   { name: "Dataiku — Core Designer, ML Practitioner, Advanced Designer, Developer, MLOps Practitioner, GenAI Practitioner", status: "Obtenues" },
   { name: "AI Product Engineering: From Concept to Market — UC Berkeley", status: "2025" },
-  { name: "Microsoft Azure AI Apps and Agents Developer Associate (AI-103)", status: "En préparation" },
-  { name: "Microsoft Azure Data Scientist Associate (DP-100)", status: "En préparation" },
+  { name: "Microsoft Certified: Azure AI App and Agent Developer Associate (AI-103)", status: "En préparation" },
+  { name: "Microsoft Certified: MLOps Engineer Associate (AI-300)", status: "En préparation" },
+  { name: "Databricks Certified Machine Learning Associate", status: "En préparation" },
 ];
 
 const references = [
@@ -425,6 +467,78 @@ function CoverArt({ art }) {
       </svg>
     );
   }
+  if (art === "voice") {
+    // Onde vocale + canaux (web, app, téléphone)
+    const bars = [18, 34, 56, 80, 52, 96, 70, 40, 88, 60, 30, 74, 46, 24, 14];
+    return (
+      <svg className="cover-art" viewBox="0 0 400 250" aria-hidden="true">
+        {bars.map((h, i) => (
+          <rect
+            key={i}
+            x={74 + i * 17}
+            y={110 - h / 2}
+            width="9"
+            height={h}
+            rx="4.5"
+            fill={i === 5 || i === 8 ? "#fde68a" : "rgba(255,255,255,0.85)"}
+          />
+        ))}
+        {["Web", "App", "Tél."].map((c, i) => (
+          <g key={c}>
+            <rect x={92 + i * 76} y="178" width="64" height="24" rx="12" fill="rgba(255,255,255,0.16)" />
+            <text x={124 + i * 76} y="194" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">
+              {c}
+            </text>
+          </g>
+        ))}
+      </svg>
+    );
+  }
+  if (art === "catalog") {
+    // Page de catalogue PDF dont les lignes deviennent des liens
+    return (
+      <svg className="cover-art" viewBox="0 0 400 250" aria-hidden="true">
+        <rect x="70" y="20" width="130" height="170" rx="8" fill="rgba(255,255,255,0.9)" />
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <g key={i}>
+            <rect x="86" y={44 + i * 22} width="40" height="8" rx="4" fill="#93c5fd" />
+            <rect x="134" y={44 + i * 22} width="50" height="8" rx="4" fill="#cbd5e1" />
+          </g>
+        ))}
+        {[0, 2, 4].map((i) => (
+          <path
+            key={i}
+            d={`M196 ${48 + i * 22} C 240 ${48 + i * 22}, 250 ${70 + i * 12}, 284 ${78 + i * 12}`}
+            fill="none"
+            stroke="#fff"
+            strokeWidth="2"
+            strokeDasharray="4 5"
+            strokeOpacity="0.8"
+          />
+        ))}
+        <rect x="284" y="62" width="70" height="88" rx="10" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.6)" />
+        <path d="M304 96h30l-4 20h-22zM308 96l4-10h10l4 10" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinejoin="round" />
+        <text x="319" y="138" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fff">
+          StationOne
+        </text>
+      </svg>
+    );
+  }
+  if (art === "forecast") {
+    // Historique en barres + prévision avec intervalle
+    const hist = [70, 92, 64, 104, 84, 116, 96];
+    return (
+      <svg className="cover-art" viewBox="0 0 400 250" aria-hidden="true">
+        {hist.map((h, i) => (
+          <rect key={i} x={36 + i * 34} y={190 - h} width="22" height={h} rx="4" fill="rgba(255,255,255,0.28)" />
+        ))}
+        <path d="M47 120 L81 98 L115 126 L149 86 L183 106 L217 74 L251 94" fill="none" stroke="#fff" strokeWidth="3" />
+        <path d="M251 94 L290 60 L330 70 L366 40 L366 112 L330 128 L290 116 L251 94 Z" fill="rgba(153,246,228,0.22)" />
+        <path d="M251 94 L290 88 L330 99 L366 76" fill="none" stroke="#99f6e4" strokeWidth="3" strokeDasharray="6 5" />
+        <line x1="251" y1="30" x2="251" y2="190" stroke="#fff" strokeOpacity="0.5" strokeDasharray="3 5" />
+      </svg>
+    );
+  }
   return null;
 }
 
@@ -520,8 +634,9 @@ function Hero() {
           </h1>
           <p className="hero-focus">{profile.focus}</p>
           <p className="hero-intro">
-            Data Scientist diplômé d'un Master Bac+5 en IA & Data, avec deux ans d'alternance chez Alstom. Je conçois
-            et déploie des solutions d'IA générative, de RAG et de Machine Learning adoptées par les équipes métiers.
+            AI Engineer diplômé d'un Master Bac+5 en IA & Data, avec deux ans d'alternance chez Alstom. Je conçois et
+            déploie en production des solutions d'IA générative — RAG, Graph RAG, agents IA, Text-to-SQL, Document AI —
+            ainsi que des modèles de Machine Learning adoptés par les équipes métiers.
           </p>
           <div className="hero-actions">
             <a className="button primary" href={profile.cv} download>
@@ -539,9 +654,15 @@ function Hero() {
               </a>
             </div>
           </div>
+          <p className="hero-alt-cv">
+            Vous recrutez plutôt un Data Scientist ?{" "}
+            <a className="text-link" href={profile.cvDataScientist} download>
+              CV version Data Scientist
+            </a>
+          </p>
           <ul className="hero-facts">
             <li>
-              <Icon name="pin" size={16} /> {profile.location} · Permis B
+              <Icon name="pin" size={16} /> {profile.location} · Permis B, véhiculé
             </li>
             <li>
               <Icon name="check" size={16} /> Master IA & Data · RNCP niveau 7
@@ -558,7 +679,7 @@ function Hero() {
             <span>Contexte industriel · 8 utilisateurs</span>
           </div>
           <div className="float-card float-card--bottom">
-            <strong>÷20</strong>
+            <strong>÷10</strong>
             <span>temps de recherche métier</span>
           </div>
         </div>
@@ -680,6 +801,11 @@ function Projects() {
                     <Icon name="github" size={16} /> Voir le code
                   </a>
                 )}
+                {p.demo && (
+                  <a className="text-link project-link" href={p.demo} target="_blank" rel="noreferrer">
+                    <Icon name="arrow" size={16} /> Voir le MVP en ligne
+                  </a>
+                )}
               </div>
             </article>
           ))}
@@ -728,6 +854,10 @@ function Skills() {
         </div>
         <p className="languages">
           <strong>Langues :</strong> Français (langue maternelle) · Anglais (B2)
+        </p>
+        <p className="languages">
+          <strong>Savoir-être :</strong> rigueur, esprit critique, adaptabilité, vulgarisation auprès des équipes métiers,
+          écoute des besoins utilisateurs, travail en équipe
         </p>
       </div>
     </section>
@@ -834,7 +964,10 @@ function Contact() {
               <Icon name="mail" /> M'écrire
             </a>
             <a className="button outline-light" href={profile.cv} download>
-              <Icon name="download" /> Télécharger le CV
+              <Icon name="download" /> CV AI Engineer
+            </a>
+            <a className="button outline-light" href={profile.cvDataScientist} download>
+              <Icon name="download" /> CV Data Scientist
             </a>
           </div>
         </div>

@@ -428,6 +428,12 @@ p {
   gap: 8px;
 }
 
+.hero-alt-cv {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .hero-facts {
   display: flex;
   flex-wrap: wrap;
@@ -760,6 +766,24 @@ p {
     linear-gradient(135deg, #064e3b, #15803d 55%, #a3e635);
 }
 
+.project-cover--orange {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(135deg, #431407, #c2410c 55%, #fb923c);
+}
+
+.project-cover--blue {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(135deg, #0c1e3e, #1d4ed8 55%, #60a5fa);
+}
+
+.project-cover--teal {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(135deg, #042f2e, #0f766e 55%, #2dd4bf);
+}
+
 .project-cover--violet {
   background-image:
     radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
@@ -907,9 +931,17 @@ p {
   font-size: 0.85rem;
 }
 
+.skill-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .languages {
   margin-top: 28px;
   color: var(--muted);
+}
+
+.languages + .languages {
+  margin-top: 8px;
 }
 
 .languages strong {

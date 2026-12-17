@@ -53,7 +53,8 @@ portfolio_xavier/
 │   ├── profile.jpg
 │   └── project_images/
 └── data/
-    └── CV_ONDO-ESSONO-Xavier.pdf
+    ├── CV_ONDO_ESSONO_Xavier_AI_Engineer.pdf
+    └── CV_ONDO_ESSONO_Xavier_Data_Scientist.pdf
 ```
 
 ## Contenu à modifier
@@ -61,7 +62,7 @@ portfolio_xavier/
 - Profil, expériences, projets, compétences et Ogooué AI : `src/main.jsx`
 - Design responsive : `src/styles.css`
 - Photo : `assets/profile.jpg`
-- CV téléchargeable : `data/CV_ONDO-ESSONO-Xavier.pdf`
+- CV téléchargeables : `public/data/CV_ONDO_ESSONO_Xavier_AI_Engineer.pdf` et `public/data/CV_ONDO_ESSONO_Xavier_Data_Scientist.pdf` (sources dans `data/`)
 - Lettres de recommandation publiques : `public/data/Lettre_de_recommandation_ALSTOM.pdf` et `public/data/lettre_de_recommandation_UGE.pdf`
 
 ## Ogooué AI
